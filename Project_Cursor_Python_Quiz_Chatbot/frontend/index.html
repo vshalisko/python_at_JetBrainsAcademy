@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python beginner quiz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <p id="status" class="status" role="status"></p>
+    <header class="masthead">
+      <p id="welcome" class="welcome">Python Quiz API</p>
+      <h1 id="title">Python beginner quiz</h1>
+      <p id="instructions">Answer each question with a, b, c, or d.</p>
+    </header>
+
+    <section id="panel-start" class="panel">
+      <p id="intro">Single-choice questions. The score stays with this sitting until you quit.</p>
+      <button type="button" id="start">Start quiz</button>
+    </section>
+
+    <section id="panel-quiz" class="panel" hidden>
+      <div class="meta">
+        <p id="progress">Question 1 of 5</p>
+        <p id="score">Score: 0 correct out of 0.</p>
+      </div>
+      <h2 id="prompt"></h2>
+      <div id="choices" class="choices" role="group" aria-label="Choices"></div>
+      <p id="feedback" class="feedback" hidden></p>
+      <div class="actions">
+        <button type="button" id="next" hidden>Next question</button>
+        <button type="button" id="quit" class="ghost">Quit</button>
+      </div>
+    </section>
+
+    <section id="panel-done" class="panel" hidden>
+      <h2 id="done-title">You finished.</h2>
+      <p id="done-score"></p>
+      <button type="button" id="again">Start again</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
