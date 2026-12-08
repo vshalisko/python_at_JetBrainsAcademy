@@ -1,0 +1,88 @@
+import io
+import json
+import os
+import tempfile
+import unittest
+from unittest.mock import patch
+from task_manager import TaskManager, run_cli
+
+
+class TestTaskManager(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.default_file = os.path.join(self.temp_dir.name, "tasks.json")
+        self.custom_file = os.path.join(self.temp_dir.name, "backup_tasks.json")
+        self.tm = TaskManager(storage_file=self.default_file)
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def test_saved_json_schema_matches_expected(self):
+        self.tm.add_task("Monday", "First Task")
+        self.tm.mark_done("Monday", 0)
+        self.tm.add_task("Friday", "Task 2")
+        self.tm.save_tasks(self.custom_file)
+
+        with open(self.custom_file, "r", encoding="utf-8") as f:
+            saved_data = json.load(f)
+
+        expected_data = {
+            "Monday": [{"task": "First Task", "status": "Done"}],
+            "Tuesday": [],
+            "Wednesday": [],
+            "Thursday": [],
+            "Friday": [{"task": "Task 2", "status": "Pending"}],
+            "Saturday": [],
+            "Sunday": [],
+            "General": [],
+        }
+        self.assertEqual(saved_data, expected_data)
+
+    def test_save_and_load_custom_filename(self):
+        self.tm.add_task("Monday", "First Task")
+        self.tm.mark_done("Monday", 0)
+        self.tm.add_task("Friday", "Task 2")
+
+        saved_path = self.tm.save_tasks(self.custom_file)
+        self.assertEqual(saved_path, self.custom_file)
+        self.assertTrue(os.path.exists(self.custom_file))
+
+        new_tm = TaskManager(storage_file=os.path.join(self.temp_dir.name, "empty.json"))
+        new_tm.load_tasks(self.custom_file)
+
+        expected = (
+            "Monday:\n"
+            "  0: First Task - Done\n"
+            "Tuesday:\n"
+            "Wednesday:\n"
+            "Thursday:\n"
+            "Friday:\n"
+            "  0: Task 2 - Pending\n"
+            "Saturday:\n"
+            "Sunday:\n"
+            "General:"
+        )
+        self.assertEqual(new_tm.view_tasks(""), expected)
+
+    def test_cli_save_and_load_flow(self):
+        user_inputs = [
+            "add", "Monday", "First Task",
+            "done", "Monday", "0",
+            "add", "Friday", "Task 2",
+            "save", self.custom_file,
+            "load", self.custom_file,
+            "view", "",
+            "quit",
+        ]
+        with patch("builtins.input", side_effect=user_inputs), patch(
+            "sys.stdout", new_callable=io.StringIO
+        ) as mock_stdout:
+            run_cli()
+            output = mock_stdout.getvalue()
+
+        self.assertIn("0: First Task - Done", output)
+        self.assertIn("0: Task 2 - Pending", output)
+
+
+if __name__ == "__main__":
+    unittest.main()
