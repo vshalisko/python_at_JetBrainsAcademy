@@ -4,12 +4,5 @@ Aplicación de gestión de tareas por línea de comandos desarrollada en **Pytho
 
 ---
 
-## 1. Estructura del Proyecto
+## Stage 4 contienen el proyecto completo
 
-```text
-proyecto-gestor-tareas/
-├── task_manager.py        # Aplicación principal y CLI interactiva en Python
-├── test_task_manager.py   # Suite de pruebas unitarias automatizadas en Python
-├── task_manager.js        # Implementación de guardado y carga en JavaScript (Node.js)
-├── tasks.json             # Archivo de almacenamiento JSON por defecto (generado al guardar)
-└── DOCUMENTACION.md       # Documentación técnica del proyecto
