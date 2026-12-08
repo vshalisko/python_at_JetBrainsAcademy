@@ -12,7 +12,7 @@ proyecto-gestor-tareas/
 ├── test_task_manager.py   # Suite de pruebas unitarias automatizadas en Python
 ├── task_manager.js        # Implementación de guardado y carga en JavaScript (Node.js)
 ├── tasks.json             # Archivo de almacenamiento JSON por defecto (generado al guardar)
-└── usage.md               # Documentación técnica y guía de uso del proyecto
+└── readme.md              # Documentación técnica y guía de uso del proyecto (este documento)
 ```
 
 ---
