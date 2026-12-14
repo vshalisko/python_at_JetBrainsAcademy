@@ -52,9 +52,7 @@ from crewai.tools import tool
 from dotenv import load_dotenv
 
 load_dotenv()
-#API_KEY = os.getenv("OPENROUTER_API_KEY") or None
-#BASE_URL = os.getenv("OPENROUTER_BASE_URL") or None
-#MODEL_NAME = "openai/gpt-5.4-mini"
+
 API_KEY = os.getenv("LOCAL_API_KEY") or None
 BASE_URL = os.getenv("LOCAL_BASE_URL") or None
 MODEL_NAME = os.getenv("LOCAL_MODEL") or None
