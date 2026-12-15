@@ -47,6 +47,20 @@ BILLING_RECORDS = {
 ## Solution
 import json
 import os
+import sys
+import asyncio
+
+# Estabilidad en Windows: se configura ANTES de importar crewai.
+# - Desactiva telemetría/tracing (hilos en segundo plano que pueden provocar
+#   cierres nativos en Windows).
+# - Usa el event loop "Selector" en lugar de Proactor.
+os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
+os.environ.setdefault("CREWAI_DISABLE_TRACKING", "true")
+os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+if sys.platform == "win32":
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
 from crewai import LLM, Agent, Crew, Process, Task
 from crewai.tools import tool
 from dotenv import load_dotenv
@@ -408,3 +422,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
